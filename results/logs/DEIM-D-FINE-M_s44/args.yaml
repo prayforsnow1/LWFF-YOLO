@@ -1,0 +1,17 @@
+task: detect
+mode: train
+model: deim_m_lr1e-3.yml          # HGNetv2-B2 + 4-layer DFINE decoder, Dense O2O + MAL
+framework: DEIM (CVPR 2025, official)
+data: datasets/sortwaste          # 3705 / 780 / 776, 8 classes
+epochs: 100
+batch: 20
+imgsz: 640
+optimizer: AdamW
+lr0: 0.001
+backbone_lr: 0.0001
+weight_decay: 0.0001
+scheduler: flat-cosine (flat_epoch 49)
+augment: mosaic 0.5, mixup 0.5 (epochs 4-49), photometric, zoomout, ioucrop, flip
+close_mosaic: 80
+amp: true
+pretrained: false                 # HGNetv2.pretrained = False
