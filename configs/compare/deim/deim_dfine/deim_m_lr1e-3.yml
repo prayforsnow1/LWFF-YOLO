@@ -1,0 +1,34 @@
+__include__: [
+  './deim_hgnetv2_m_coco.yml',
+  '../dataset/sortwaste_detection.yml',
+]
+
+output_dir: ./outputs/deim_m_lr1e-3_s42
+
+HGNetv2:
+  pretrained: False
+
+epoches: 100
+flat_epoch: 49
+no_aug_epoch: 20          # 对应下面 policy 的 80，从 ep80 起就没有强增强
+
+# lr 1e-3（DEIM 官方 4e-4 的 2.5 倍）
+optimizer:
+  type: AdamW
+  lr: 0.001
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+  params:
+    - params: '^(?=.*backbone)(?!.*bn).*$'
+      lr: 0.0001
+    - params: '^(?=.*(?:norm|bn)).*$'
+      weight_decay: 0.
+
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: [4, 49, 80]      # ★ 原来 90，现在 80 → close-mosaic 从 10 轮延长到 20 轮
+  collate_fn:
+    mixup_epochs: [4, 49]
+    stop_epoch: 80              # 多尺度也同步到 80 停

@@ -1,0 +1,38 @@
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+# SortWaste: 8 类，category_id 已经是 0~7，不能再 remap
+num_classes: 8
+remap_mscoco_category: False
+
+# 注意：这里**不要**写 dataset.transforms，否则会把 base 里的增强管道覆盖成 None
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /path/to/SortWaste/train/images   # see datasets/sortwaste.yaml
+    ann_file: ../../../datasets/sortwaste/annotations/instances_train.json
+    return_masks: False
+  shuffle: True
+  num_workers: 10
+  drop_last: True
+  total_batch_size: 20
+  collate_fn:
+    type: BatchImageCollateFunction
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /path/to/SortWaste/val/images     # see datasets/sortwaste.yaml
+    ann_file: ../../../datasets/sortwaste/annotations/instances_val.json
+    return_masks: False
+  shuffle: False
+  num_workers: 10
+  drop_last: False
+  total_batch_size: 16
+  collate_fn:
+    type: BatchImageCollateFunction

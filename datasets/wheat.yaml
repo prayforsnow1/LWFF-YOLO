@@ -1,0 +1,21 @@
+# Global Wheat Detection — wheat-head detection benchmark
+# (David et al., Plant Methods 2021), used for the cross-dataset evaluation of Table 6.
+# The wheat runs of the paper were trained with `--single-cls`, so the class name
+# does not affect the metrics.
+#
+# Expected layout:
+#   <path>/train/images/*.jpg   <path>/train/labels/*.txt
+#   <path>/val/images/*.jpg     <path>/val/labels/*.txt
+#   <path>/test/images/*.jpg    <path>/test/labels/*.txt
+#
+# CHANGE `path` TO YOUR LOCAL COPY (absolute path, e.g.
+#   path: D:/datasets/GlobalWheat).
+
+path: /path/to/GlobalWheat
+train: train/images
+val: val/images
+test: test/images
+
+nc: 1
+names:
+  0: wheat

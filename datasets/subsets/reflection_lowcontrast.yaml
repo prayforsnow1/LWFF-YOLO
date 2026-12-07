@@ -1,0 +1,19 @@
+# Reflection / low-contrast subset (Table 5)
+# `path` is resolved against ultralytics' datasets_dir (default here: <repo>/datasets);
+# an absolute path such as path: D:/datasets/SortWaste/subsets/reflection_lowcontrast also works.
+path: subsets/reflection_lowcontrast
+
+train: images
+val: images
+
+nc: 8
+
+names:
+  0: pet
+  1: pead
+  2: mixed_plastic_soft
+  3: ecal
+  4: metal
+  5: cardboard
+  6: mixed_plastic_rigid
+  7: pet_oleo

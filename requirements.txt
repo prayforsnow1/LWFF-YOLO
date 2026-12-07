@@ -1,0 +1,21 @@
+# Environment used for the paper (single NVIDIA RTX 4090D, CUDA 12.1).
+#
+# The repository vendors its own patched copy of `ultralytics` 8.3.163, so
+# ultralytics itself is NOT a dependency: do NOT `pip install ultralytics`,
+# it would shadow / conflict with the source tree shipped here.
+#
+# paper environment: Python 3.11.16, PyTorch 2.4.0
+
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+pandas>=2.0
+opencv-python>=4.8
+pyyaml>=6.0
+scipy>=1.11
+matplotlib>=3.7
+tqdm>=4.65
+psutil
+py-cpuinfo
+requests
+ultralytics-thop>=2.0.0

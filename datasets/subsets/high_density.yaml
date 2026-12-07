@@ -1,0 +1,19 @@
+# High-density-clutter subset (Table 5)
+# `path` is resolved against ultralytics' datasets_dir (default here: <repo>/datasets);
+# an absolute path such as path: D:/datasets/SortWaste/subsets/high_density also works.
+path: subsets/high_density
+
+train: images
+val: images
+
+nc: 8
+
+names:
+  0: pet
+  1: pead
+  2: mixed_plastic_soft
+  3: ecal
+  4: metal
+  5: cardboard
+  6: mixed_plastic_rigid
+  7: pet_oleo

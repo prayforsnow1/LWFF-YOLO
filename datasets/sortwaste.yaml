@@ -1,0 +1,32 @@
+# SortWaste — densely annotated industrial waste sorting dataset
+# (Inácio et al., WACV 2026 Workshops; https://doi.org/10.1109/WACVW68408.2026.00065)
+#
+# 5,261 images / 87,252 boxes / 8 material categories, split 7 : 1.5 : 1.5
+# (3,705 train / 780 val / 776 test in the release we used).
+#
+# Expected layout:
+#   <path>/train/images/*.png   <path>/train/labels/*.txt
+#   <path>/val/images/*.png     <path>/val/labels/*.txt
+#   <path>/test/images/*.png    <path>/test/labels/*.txt
+#
+# CHANGE `path` TO THE ROOT OF YOUR LOCAL COPY. Use an absolute path
+# (Ultralytics resolves a relative `path` against its global `datasets_dir`
+# setting, not against the location of this file), e.g.
+#   path: D:/datasets/SortWaste          # Windows
+#   path: /data/datasets/SortWaste       # Linux
+
+path: /path/to/SortWaste
+train: train/images
+val: val/images
+test: test/images
+
+nc: 8
+names:
+  0: pet                    # PET
+  1: pead                   # HDPE (high-density polyethylene)
+  2: mixed_plastic_soft     # mixed soft plastic   ("SoftPlas" in Table 5 / Fig. 10)
+  3: ecal                   # extended carton packaging (ECAL)
+  4: metal                  # metal                ("Metal"    in Table 5 / Fig. 10)
+  5: cardboard              # cardboard            ("Cardboard" in Table 5 / Fig. 10)
+  6: mixed_plastic_rigid    # mixed rigid plastic  ("HardPlas" in Table 5 / Fig. 10)
+  7: pet_oleo               # PET oil

@@ -1,0 +1,21 @@
+kind,path,note
+script,scripts/legacy/background/evaluate_complex_background.py,helper used by docs/EXPERIMENTS.md Section 6
+script,scripts/legacy/background/split_subsets.py,helper used by docs/EXPERIMENTS.md Section 6
+script,scripts/legacy/ECF-YOLO/mytrain_epan.py,training script
+script,scripts/legacy/ECF-YOLO/mytrain_sds_ours.py,training script
+script,scripts/legacy/lwff/mytrain_baseline.py,training script
+script,scripts/legacy/lwff/mytrain_baseline_wheat.py,training script
+script,scripts/legacy/YOLO11-P2/mytrain_p2.py,training script
+script,scripts/legacy/yolo11_base/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_cdc/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_dysample/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_ema/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_GatedFusion/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_NWD+Shape/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_pconv/mytrain_baseline.py,training script
+script,scripts/legacy/yolo11_Wlou/mytrain_baseline.py,training script
+script,scripts/legacy/yolo26_base/mytrain_baseline.py,training script
+config,configs/compare/yolo11n-epan.yaml,model configuration
+config,configs/compare/yolo11n-p2.yaml,model configuration
+config,configs/compare/yolo11n-sds.yaml,model configuration
+config,configs/lwff/yolo11n-lwff.yaml,model configuration

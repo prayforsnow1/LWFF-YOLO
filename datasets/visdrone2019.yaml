@@ -1,0 +1,31 @@
+# VisDrone2019 — UAV aerial detection benchmark
+# (Zhu et al. 2022), used for the cross-dataset evaluation of Table 6.
+#
+# Expected layout (official release):
+#   <path>/VisDrone2019-DET-train/images/  .../annotations/
+#   <path>/VisDrone2019-DET-val/images/    .../annotations/
+#   <path>/VisDrone2019-DET-test-dev/images/
+# The annotations have to be converted to YOLO format first
+# (ultralytics/data/convert_visdrone.py in older releases, or any
+# "VisDrone2YOLO" converter).
+#
+# CHANGE `path` / the split entries TO YOUR LOCAL COPY (absolute path, e.g.
+#   path: D:/datasets/VisDrone2019).
+
+path: /path/to/VisDrone2019
+train: VisDrone2019-DET-train/images
+val: VisDrone2019-DET-val/images
+test: VisDrone2019-DET-test-dev/images
+
+nc: 10
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor

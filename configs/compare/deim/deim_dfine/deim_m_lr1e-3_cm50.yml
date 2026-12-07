@@ -1,0 +1,33 @@
+__include__: [
+  './deim_hgnetv2_m_coco.yml',
+  '../dataset/sortwaste_detection.yml',
+]
+
+output_dir: ./outputs/deim_m_lr1e-3_cm50_s42
+
+HGNetv2:
+  pretrained: False
+
+epoches: 100
+flat_epoch: 49
+no_aug_epoch: 50          # 对应 ep50 关增强
+
+optimizer:
+  type: AdamW
+  lr: 0.001
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+  params:
+    - params: '^(?=.*backbone)(?!.*bn).*$'
+      lr: 0.0001
+    - params: '^(?=.*(?:norm|bn)).*$'
+      weight_decay: 0.
+
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: [4, 49, 50]      # ★ ep50 就关 mosaic（原来 80）
+  collate_fn:
+    mixup_epochs: [4, 49]
+    stop_epoch: 50              # 多尺度同步

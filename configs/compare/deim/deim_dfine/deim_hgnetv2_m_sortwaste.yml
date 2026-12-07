@@ -1,0 +1,24 @@
+__include__: [
+  './deim_hgnetv2_m_coco.yml',
+  '../dataset/sortwaste_detection.yml',
+]
+
+output_dir: ./outputs/deim_hgnetv2_m_sortwaste
+
+# ★ 关闭所有预训练：骨干不用 ImageNet 权重，19.5M 参数全部随机初始化
+HGNetv2:
+  pretrained: False
+
+# 与其它基线对齐：100 轮
+epoches: 100
+flat_epoch: 49
+no_aug_epoch: 12
+
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: [4, 49, 90]
+  collate_fn:
+    mixup_epochs: [4, 49]
+    stop_epoch: 90

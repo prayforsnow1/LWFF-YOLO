@@ -1,0 +1,59 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+#
+# Comparison baseline "YOLO11n-EPAN" (Table 3): the Efficient Path Aggregation
+# Neck (EPAN, BiFPN-style weighted fusion) proposed in ECF-YOLO by Feng et al.
+# (2026), plugged into YOLO11n. The fusion node is `Fusion` from
+# ultralytics/nn/modules/baseline_ops.py (not part of LWFF-YOLO).
+# `fusion_mode` selects the fusion rule and is read by parse_model().
+# Reported complexity: 1.25 M parameters, 14.5 GFLOPs.
+
+nc: 80 # number of classes (overridden by the dataset YAML)
+
+loss: # LWFF-YOLO loss switches (read by scripts/train.py)
+  nwd_weight: 0
+  shape_iou_scale: 0
+scales:
+  n: [0.50, 0.25, 1024]
+  s: [0.50, 0.50, 1024]
+  m: [0.50, 1.00, 512]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.50, 512]
+fusion_mode: bifpn
+head_channel: 256
+
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv, [64, 3, 2]] # 0-P1/2
+  - [-1, 1, Conv, [128, 3, 2]] # 1-P2/4
+  - [-1, 2, C3k2, [256, False, 0.25]] # 2
+  - [-1, 1, Conv, [256, 3, 2]] # 3-P3/8
+  - [-1, 2, C3k2, [512, False, 0.25]] # 4
+  - [-1, 1, Conv, [512, 3, 2]] # 5-P4/16
+  - [-1, 2, C3k2, [512, True]] # 6
+  - [-1, 1, SPPF, [512, 5]] # 7
+  - [-1, 2, C2PSA, [512]] # 8
+
+head:
+  # stage 1: top-down path
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]] # 9
+  - [4, 1, Conv, [512, 1, 1]] # 10
+  - [[9, -1], 1, Fusion, ["fusion_mode"]] # 11
+  - [-1, 2, C3k2, [512, False]] # 12
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]] # 13
+  - [2, 1, Conv, [512, 1, 1]] # 14
+  - [[13, -1], 1, Fusion, ["fusion_mode"]] # 15
+  - [-1, 2, C3k2, [256, False]] # 16  (P3/8-small)
+
+  # stage 2: bottom-up path
+  - [-1, 1, Conv, [256, 3, 2]] # 17
+  - [12, 1, Conv, [256, 1, 1]] # 18
+  - [[17, -1], 1, Fusion, ["fusion_mode"]] # 19
+  - [-1, 2, C3k2, [512, False]] # 20
+
+  - [-1, 1, Conv, [512, 3, 2]] # 21
+  - [8, 1, Conv, [512, 1, 1]] # 22
+  - [[21, -1], 1, Fusion, ["fusion_mode"]] # 23
+  - [-1, 2, C3k2, [512, False]] # 24  (P5/32-large)
+
+  - [[16, 20, 24], 1, Detect, [nc]] # 25  Detect(P3, P4, P5)
