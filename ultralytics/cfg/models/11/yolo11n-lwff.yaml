@@ -1,0 +1,59 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+#
+# LWFF-YOLO — full model (paper, Fig. 2 / Table 1 "all modules").
+#
+# Differences w.r.t. the baseline ultralytics/cfg/models/11/yolo11n.yaml:
+#   stem        the first TWO backbone convolutions -> CDC  (Sec. 2.3 / Fig. 3(a), P1/2 and P2/4)
+#   backbone    C3k2                     -> C3k2_PConv         (partial convolution bottleneck)
+#   P5 block    SPPF -> EMA -> C2PSA      (EMA inserted between SPPF and C2PSA)
+#   neck up     nn.Upsample (nearest)     -> DySample           (learnable resampling offsets)
+#   neck fusion Concat                   -> GatedFusion        (gated, channel-maximum fusion)
+#   neck blocks C3k2                     -> C3k2_PConv
+#   heads       Detect(P3, P4, P5)        unchanged (3 scales, stride 8/16/32)
+#
+# NWD sample assignment and Shape-IoU regression live in the loss
+# (ultralytics/utils/{loss,tal,metrics}.py) and are controlled by the
+# --nwd-weight / --shape-iou-scale switches of scripts/train.py; they do not
+# change this YAML.
+
+nc: 80 # number of classes (overridden by the `nc` of the dataset YAML at train/val time)
+scales: # model compound scaling constants [depth, width, max_channels]
+  n: [0.50, 0.25, 1024]
+  s: [0.50, 0.50, 1024]
+  m: [0.50, 1.00, 512]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.50, 512]
+
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, CDC, [64, 3, 2]] # 0-P1/2  (CDC replaces the 1st backbone Conv; lambda = 0.5)
+  - [-1, 1, CDC, [128, 3, 2]] # 1-P2/4  (CDC replaces the 2nd backbone Conv)
+  - [-1, 2, C3k2_PConv, [256, 0.25]] # 2
+  - [-1, 1, Conv, [256, 3, 2]] # 3-P3/8
+  - [-1, 2, C3k2_PConv, [512, 0.25]] # 4
+  - [-1, 1, Conv, [512, 3, 2]] # 5-P4/16
+  - [-1, 2, C3k2_PConv, [512, 0.5]] # 6
+  - [-1, 1, Conv, [1024, 3, 2]] # 7-P5/32
+  - [-1, 2, C3k2_PConv, [1024, 0.5]] # 8
+  - [-1, 1, SPPF, [1024, 5]] # 9
+  - [-1, 1, EMA, [1024]] # 10  (EMA after SPPF)
+  - [-1, 2, C2PSA, [1024]] # 11
+
+head:
+  - [-1, 1, DySample, [2]] # 12  (dynamic upsample P5 -> P4)
+  - [[-1, 6], 1, GatedFusion, [1]] # 13  (fuse with backbone P4)
+  - [-1, 2, C3k2_PConv, [512, 0.5]] # 14
+
+  - [-1, 1, DySample, [2]] # 15  (dynamic upsample P4 -> P3)
+  - [[-1, 4], 1, GatedFusion, [1]] # 16  (fuse with backbone P3)
+  - [-1, 2, C3k2_PConv, [256, 0.5]] # 17  (P3/8-small)
+
+  - [-1, 1, Conv, [256, 3, 2]] # 18
+  - [[-1, 14], 1, GatedFusion, [1]] # 19  (fuse with head P4)
+  - [-1, 2, C3k2_PConv, [512, 0.5]] # 20  (P4/16-medium)
+
+  - [-1, 1, Conv, [512, 3, 2]] # 21
+  - [[-1, 11], 1, GatedFusion, [1]] # 22  (fuse with head P5)
+  - [-1, 2, C3k2_PConv, [1024, 0.5]] # 23  (P5/32-large)
+
+  - [[17, 20, 23], 1, Detect, [nc]] # 24  Detect(P3, P4, P5)
