@@ -1,0 +1,6 @@
+dataset,mAP50_base,mAP50_ours,mAP50-95_base,mAP50-95_ours,n_base,n_ours,CDGR50,CDGR50-95
+SortWaste,38.96,47.32,28.63,35.21,3,3,1.2146,1.2298
+VisDrone2019,31.96,36.39,17.48,19.8,3,3,1.1386,1.1327
+Global Wheat,93.26,96.56,53.88,56.9,3,3,1.0354,1.0561
+
+geometric mean,,,,,,,1.1271,1.1373

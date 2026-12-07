@@ -1,0 +1,12 @@
+model,params_M,gflops,note
+YOLO11n,2.59,6.4,"scripts/complexity.py, 640x640, nc=8"
++CDC,2.59,6.4,"scripts/complexity.py, 640x640, nc=8"
++EMA,2.59,6.5,"scripts/complexity.py, 640x640, nc=8"
++GatedFusion,2.93,7.5,"scripts/complexity.py, 640x640, nc=8"
++DySample,2.59,6.5,"scripts/complexity.py, 640x640, nc=8"
++NWD+ShapeIoU,2.59,6.4,"scripts/complexity.py, 640x640, nc=8"
++PConv,2.24,5.8,"scripts/complexity.py, 640x640, nc=8"
+LWFF-YOLO,2.59,6.8,"scripts/complexity.py, 640x640, nc=8"
+YOLO11n-SDS,2.98,14.9,"scripts/complexity.py, 640x640, nc=8"
+YOLO11n-EPAN,1.25,14.5,"scripts/complexity.py, 640x640, nc=8"
+YOLO11n-P2,2.67,10.4,"scripts/complexity.py, 640x640, nc=8"

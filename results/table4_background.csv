@@ -1,0 +1,5 @@
+background,n_runs,P_base,R_base,mAP50_base,mAP50-95_base,P_ours,R_ours,mAP50_ours,mAP50-95_ours,d_mAP50,d_mAP50-95
+Low-interference,3,41.1,40.9,39.6,28.8,46.8,48.1,45.5,33.8,5.9,5.0
+Texture interference,3,37.7,44.2,40.8,28.5,49.4,49.7,49.0,34.9,8.2,6.4
+Reflection/low contrast,3,36.2,41.9,38.2,27.5,47.8,49.0,46.0,34.6,7.8,7.1
+High-density clutter,3,38.9,39.1,37.7,25.6,45.3,47.3,45.2,34.8,7.5,9.2
